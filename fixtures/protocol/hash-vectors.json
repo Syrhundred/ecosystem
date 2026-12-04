@@ -1,0 +1,40 @@
+[
+  {
+    "name": "plain text",
+    "representations": [
+      {
+        "mime": "text/plain",
+        "hex": "68656c6c6f"
+      }
+    ],
+    "contentHash": "2a3e3bfb261730896ad1612d6a8c617856ca8fe4dafa1ab903cb22d487b4ee11"
+  },
+  {
+    "name": "html + text, UTF-8",
+    "representations": [
+      {
+        "mime": "text/plain",
+        "hex": "d09fd180d0b8d0b2d0b5d1822c20d0bcd0b8d180"
+      },
+      {
+        "mime": "text/html",
+        "hex": "3c623ed09fd180d0b8d0b2d0b5d1823c2f623e2c20d0bcd0b8d180"
+      }
+    ],
+    "contentHash": "79abea5ab40c3fc53a4e77816e76a3715c6ff026a0dd850ed5a65352e9b102a0"
+  },
+  {
+    "name": "png bytes + empty text",
+    "representations": [
+      {
+        "mime": "image/png",
+        "hex": "89504e47"
+      },
+      {
+        "mime": "text/plain",
+        "hex": ""
+      }
+    ],
+    "contentHash": "7024581d2128b0ec62ea71682af3b9900a3d0b3839e65854babd2032fcb2ae2f"
+  }
+]

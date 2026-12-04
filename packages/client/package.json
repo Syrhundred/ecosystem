@@ -1,0 +1,26 @@
+{
+  "name": "@ecosystem/client",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TypeScript client of the Ecosystem protocol: Noise XX, pairing, sessions, clipboard and file transfer",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ecosystem/protocol": "workspace:*",
+    "@noble/ciphers": "^2.4.0",
+    "@noble/curves": "^2.4.0",
+    "@noble/hashes": "^2.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.1"
+  }
+}

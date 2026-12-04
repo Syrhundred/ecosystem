@@ -1,0 +1,18 @@
+[package]
+name = "eco-transfer"
+version = "0.1.0"
+description = "FILE_TRANSFER engine: offers, chunked streaming, flow control, resume, in-memory receive"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+eco-net = { path = "../eco-net" }
+eco-protocol = { path = "../eco-protocol" }
+tokio = { version = "1", features = ["rt", "sync", "time", "fs", "io-util", "macros"] }
+sha2 = "0.10"
+thiserror = "2"
+log = "0.4"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }

@@ -1,0 +1,30 @@
+# Что НЕ уезжает в облачную сборку EAS.
+#
+# Репозиторий не под git, поэтому eas-cli запускается с EAS_NO_VCS=1, а в этом
+# режиме .gitignore не учитывается — список нужен здесь. Без него в архив
+# попал бы target/ (десятки гигабайт сборок Rust).
+
+# Сборочные каталоги
+node_modules/
+target/
+dist/
+.turbo/
+coverage/
+*.tsbuildinfo
+
+# Нативные проекты генерируются на самой сборке (CNG)
+apps/mobile/android/
+apps/mobile/ios/
+apps/mobile/.expo/
+apps/desktop/src-tauri/gen/
+modules/*/android/build/
+
+# apps/desktop НЕ исключаем: на него есть importer в pnpm-lock.yaml, и
+# установка с --frozen-lockfile на EAS упала бы из-за пропавшего пакета.
+# Его тяжёлые каталоги (dist, src-tauri/gen, target) отсечены выше.
+
+# Прочее
+.git/
+.DS_Store
+.idea/
+.vscode/

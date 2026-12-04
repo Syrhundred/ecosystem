@@ -1,0 +1,4 @@
+{
+  "NSLocalNetworkUsageDescription": "Ecosystem подключается к вашим компьютерам в локальной сети.",
+  "NSCameraUsageDescription": "Камера нужна, чтобы отсканировать QR-код подключения на компьютере."
+}

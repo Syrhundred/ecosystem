@@ -1,0 +1,37 @@
+[package]
+name = "eco-mobile"
+version = "0.1.0"
+description = "Mobile facade over the Ecosystem core: one object for the Android foreground service"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+name = "eco_mobile"
+# cdylib — то, что грузит Android (System.loadLibrary); lib — для тестов и
+# генератора биндингов.
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+eco-net = { path = "../eco-net" }
+eco-protocol = { path = "../eco-protocol" }
+eco-transfer = { path = "../eco-transfer" }
+# Без системного буфера и без HTTP «Команд»: и то и другое — десктопное.
+# Буфером на Android владеет Kotlin, сюда он приходит как ClipboardSink.
+eco-sync = { path = "../eco-sync", default-features = false }
+eco-clipboard = { path = "../eco-clipboard", default-features = false }
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "macros"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Картинка буфера уезжает в UI как base64 (та же версия, что у eco-protocol).
+base64 = "0.22"
+thiserror = "2"
+log = "0.4"
+
+# Логи ядра видны в `adb logcat` — единственный способ отладить сервис.
+[target.'cfg(target_os = "android")'.dependencies]
+android_logger = "0.15"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+tempfile = "3"

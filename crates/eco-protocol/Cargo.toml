@@ -1,0 +1,17 @@
+[package]
+name = "eco-protocol"
+version = "0.1.0"
+description = "Rust mirror of @ecosystem/protocol: message types, validation, hashing, binary frames"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# contentHash (SHA-256) и код спаривания.
+sha2 = "0.10"
+base64 = "0.22"
+# Только генерация UUID v4; валидация строк — своя (протокол требует lowercase).
+uuid = { version = "1", features = ["v4"] }
+thiserror = "2"

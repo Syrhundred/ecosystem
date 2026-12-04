@@ -1,0 +1,32 @@
+[package]
+name = "eco-net"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+eco-protocol = { path = "../eco-protocol" }
+# Только примитивы нашего паттерна (25519 / AESGCM / SHA256), на чистом Rust.
+# default-features выключены намеренно: фича `std` у snow 0.10 безусловно
+# включает `ring` (C/asm), что ломает кросс-компиляцию и раздувает сборку.
+# `use-chacha20poly1305` нужен из-за бага snow 0.10: без него не импортируется
+# трейт KeyInit, и AES-GCM не компилируется.
+snow = { version = "0.10", default-features = false, features = [
+    "use-aes-gcm", "use-chacha20poly1305", "use-sha2", "use-curve25519", "use-getrandom",
+] }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "sync", "time", "macros", "fs"] }
+tokio-tungstenite = "0.30"
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+mdns-sd = "0.21"
+# Адреса интерфейсов — для QR-кода подключения (та же версия, что у mdns-sd).
+if-addrs = "0.15"
+# Одноразовые токены спаривания (src/pairing.rs): случайность и сравнение
+# за постоянное время.
+getrandom = "0.3"
+subtle = "2.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+log = "0.4"

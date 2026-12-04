@@ -1,0 +1,92 @@
+[
+  {
+    "name": "invalid JSON",
+    "raw": "{",
+    "code": "bad_message"
+  },
+  {
+    "name": "unknown type",
+    "raw": "{\"v\": 1, \"id\": \"11111111-2222-4333-8444-555555555555\", \"from\": \"3f2a8c10-6a51-4c1e-9b3d-2f6e7a8b9c0d\", \"ts\": 1790257300000, \"type\": \"TELEPORT\", \"payload\": {\"seq\": 1}}",
+    "code": "unsupported_type"
+  },
+  {
+    "name": "payload is null",
+    "raw": "{\"v\": 1, \"id\": \"11111111-2222-4333-8444-555555555555\", \"from\": \"3f2a8c10-6a51-4c1e-9b3d-2f6e7a8b9c0d\", \"ts\": 1790257300000, \"type\": \"PING\", \"payload\": null}",
+    "code": "bad_message"
+  },
+  {
+    "name": "from is not a UUID",
+    "raw": "{\"v\": 1, \"id\": \"11111111-2222-4333-8444-555555555555\", \"from\": \"nope\", \"ts\": 1790257300000, \"type\": \"PING\", \"payload\": {\"seq\": 1}}",
+    "code": "bad_message"
+  },
+  {
+    "name": "uppercase UUID",
+    "raw": "{\"v\": 1, \"id\": \"ABCDEF01-2222-4333-8444-555555555555\", \"from\": \"3f2a8c10-6a51-4c1e-9b3d-2f6e7a8b9c0d\", \"ts\": 1790257300000, \"type\": \"PING\", \"payload\": {\"seq\": 1}}",
+    "code": "bad_message"
+  },
+  {
+    "name": "negative ts",
+    "raw": "{\"v\": 1, \"id\": \"11111111-2222-4333-8444-555555555555\", \"from\": \"3f2a8c10-6a51-4c1e-9b3d-2f6e7a8b9c0d\", \"ts\": -1, \"type\": \"PING\", \"payload\": {\"seq\": 1}}",
+    "code": "bad_message"
+  },
+  {
+    "name": "fractional seq",
+    "raw": "{\"v\": 1, \"id\": \"11111111-2222-4333-8444-555555555555\", \"from\": \"3f2a8c10-6a51-4c1e-9b3d-2f6e7a8b9c0d\", \"ts\": 1790257300000, \"type\": \"PING\", \"payload\": {\"seq\": 1.5}}",
+    "code": "bad_message"
+  },
+  {
+    "name": "version 0",
+    "raw": "{\"v\": 0, \"id\": \"11111111-2222-4333-8444-555555555555\", \"from\": \"3f2a8c10-6a51-4c1e-9b3d-2f6e7a8b9c0d\", \"ts\": 1790257300000, \"type\": \"PING\", \"payload\": {\"seq\": 1}}",
+    "code": "bad_message"
+  },
+  {
+    "name": "binary item with utf8 encoding",
+    "raw": "{\"v\": 1, \"id\": \"11111111-2222-4333-8444-555555555555\", \"from\": \"3f2a8c10-6a51-4c1e-9b3d-2f6e7a8b9c0d\", \"ts\": 1790257300000, \"type\": \"CLIPBOARD_UPDATE\", \"payload\": {\"contentHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"origin\": \"3f2a8c10-6a51-4c1e-9b3d-2f6e7a8b9c0d\", \"capturedAt\": 1, \"items\": [{\"delivery\": \"inline\", \"mime\": \"image/png\", \"encoding\": \"utf8\", \"data\": \"x\", \"size\": 1}]}}",
+    "code": "bad_message"
+  },
+  {
+    "name": "empty clipboard items",
+    "raw": "{\"v\": 1, \"id\": \"11111111-2222-4333-8444-555555555555\", \"from\": \"3f2a8c10-6a51-4c1e-9b3d-2f6e7a8b9c0d\", \"ts\": 1790257300000, \"type\": \"CLIPBOARD_UPDATE\", \"payload\": {\"contentHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"origin\": \"3f2a8c10-6a51-4c1e-9b3d-2f6e7a8b9c0d\", \"capturedAt\": 1, \"items\": []}}",
+    "code": "bad_message"
+  },
+  {
+    "name": "duplicate mime",
+    "raw": "{\"v\": 1, \"id\": \"11111111-2222-4333-8444-555555555555\", \"from\": \"3f2a8c10-6a51-4c1e-9b3d-2f6e7a8b9c0d\", \"ts\": 1790257300000, \"type\": \"CLIPBOARD_UPDATE\", \"payload\": {\"contentHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"origin\": \"3f2a8c10-6a51-4c1e-9b3d-2f6e7a8b9c0d\", \"capturedAt\": 1, \"items\": [{\"delivery\": \"inline\", \"mime\": \"text/plain\", \"encoding\": \"utf8\", \"data\": \"a\", \"size\": 1}, {\"delivery\": \"inline\", \"mime\": \"text/plain\", \"encoding\": \"utf8\", \"data\": \"b\", \"size\": 1}]}}",
+    "code": "bad_message"
+  },
+  {
+    "name": "uppercase contentHash",
+    "raw": "{\"v\": 1, \"id\": \"11111111-2222-4333-8444-555555555555\", \"from\": \"3f2a8c10-6a51-4c1e-9b3d-2f6e7a8b9c0d\", \"ts\": 1790257300000, \"type\": \"CLIPBOARD_UPDATE\", \"payload\": {\"contentHash\": \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"origin\": \"3f2a8c10-6a51-4c1e-9b3d-2f6e7a8b9c0d\", \"capturedAt\": 1, \"items\": [{\"delivery\": \"inline\", \"mime\": \"text/plain\", \"encoding\": \"utf8\", \"data\": \"a\", \"size\": 1}]}}",
+    "code": "bad_message"
+  },
+  {
+    "name": "unknown file action",
+    "raw": "{\"v\": 1, \"id\": \"11111111-2222-4333-8444-555555555555\", \"from\": \"3f2a8c10-6a51-4c1e-9b3d-2f6e7a8b9c0d\", \"ts\": 1790257300000, \"type\": \"FILE_TRANSFER\", \"payload\": {\"action\": \"teleport\", \"transferId\": \"7a6b5c4d-3e2f-4a1b-9c8d-7e6f5a4b3c2d\"}}",
+    "code": "bad_message"
+  },
+  {
+    "name": "empty offer",
+    "raw": "{\"v\": 1, \"id\": \"11111111-2222-4333-8444-555555555555\", \"from\": \"3f2a8c10-6a51-4c1e-9b3d-2f6e7a8b9c0d\", \"ts\": 1790257300000, \"type\": \"FILE_TRANSFER\", \"payload\": {\"action\": \"offer\", \"transferId\": \"7a6b5c4d-3e2f-4a1b-9c8d-7e6f5a4b3c2d\", \"purpose\": \"file\", \"files\": [], \"totalSize\": 0, \"chunkSize\": 1024}}",
+    "code": "bad_message"
+  },
+  {
+    "name": "version range min > max",
+    "raw": "{\"v\": 1, \"id\": \"11111111-2222-4333-8444-555555555555\", \"from\": \"3f2a8c10-6a51-4c1e-9b3d-2f6e7a8b9c0d\", \"ts\": 1790257300000, \"type\": \"HANDSHAKE_ACK\", \"payload\": {\"accepted\": false, \"reason\": \"version_mismatch\", \"protocol\": {\"min\": 3, \"max\": 2}}}",
+    "code": "bad_message"
+  },
+  {
+    "name": "unknown platform",
+    "raw": "{\"v\": 1, \"id\": \"11111111-2222-4333-8444-555555555555\", \"from\": \"3f2a8c10-6a51-4c1e-9b3d-2f6e7a8b9c0d\", \"ts\": 1790257300000, \"type\": \"HANDSHAKE\", \"payload\": {\"device\": {\"id\": \"3f2a8c10-6a51-4c1e-9b3d-2f6e7a8b9c0d\", \"name\": \"x\", \"platform\": \"beos\", \"appVersion\": \"1\"}, \"protocol\": {\"min\": 1, \"max\": 1}, \"capabilities\": {\"clipboard\": {\"mimeTypes\": [], \"maxBytes\": 0}, \"files\": {\"enabled\": false, \"maxChunkBytes\": 1, \"maxTransferBytes\": 0}}}}",
+    "code": "bad_message"
+  },
+  {
+    "name": "HANDSHAKE with a short pairing token",
+    "raw": "{\"v\": 1, \"type\": \"HANDSHAKE\", \"id\": \"0b6d1c52-5a3e-4d2f-8e7a-1c2b3d4e5f62\", \"from\": \"3f2a8c10-6a51-4c1e-9b3d-2f6e7a8b9c0d\", \"ts\": 1790257160000, \"payload\": {\"device\": {\"id\": \"3f2a8c10-6a51-4c1e-9b3d-2f6e7a8b9c0d\", \"name\": \"Workstation\", \"platform\": \"linux\", \"model\": \"Ubuntu 24.04\", \"appVersion\": \"0.1.0\"}, \"protocol\": {\"min\": 1, \"max\": 1}, \"capabilities\": {\"clipboard\": {\"mimeTypes\": [\"text/plain\", \"text/html\", \"image/png\"], \"maxBytes\": 33554432}, \"files\": {\"enabled\": true, \"maxChunkBytes\": 65536, \"maxTransferBytes\": 0}}, \"pairingToken\": \"tooshort\"}}",
+    "code": "bad_message"
+  },
+  {
+    "name": "HANDSHAKE with a non-base62 pairing token",
+    "raw": "{\"v\": 1, \"type\": \"HANDSHAKE\", \"id\": \"0b6d1c52-5a3e-4d2f-8e7a-1c2b3d4e5f62\", \"from\": \"3f2a8c10-6a51-4c1e-9b3d-2f6e7a8b9c0d\", \"ts\": 1790257160000, \"payload\": {\"device\": {\"id\": \"3f2a8c10-6a51-4c1e-9b3d-2f6e7a8b9c0d\", \"name\": \"Workstation\", \"platform\": \"linux\", \"model\": \"Ubuntu 24.04\", \"appVersion\": \"0.1.0\"}, \"protocol\": {\"min\": 1, \"max\": 1}, \"capabilities\": {\"clipboard\": {\"mimeTypes\": [\"text/plain\", \"text/html\", \"image/png\"], \"maxBytes\": 33554432}, \"files\": {\"enabled\": true, \"maxChunkBytes\": 65536, \"maxTransferBytes\": 0}}, \"pairingToken\": \"DCAOYQWObf0bCa2kNXn3+/\"}}",
+    "code": "bad_message"
+  }
+]

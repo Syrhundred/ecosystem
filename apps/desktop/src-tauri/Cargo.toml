@@ -1,0 +1,36 @@
+[package]
+name = "ecosystem-desktop"
+version = "0.1.0"
+description = "Ecosystem — clipboard & file sync for the local network"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+# Имя с суффиксом _lib — чтобы не конфликтовать с бинарником на Windows.
+name = "ecosystem_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.6", features = [] }
+
+[dependencies]
+eco-clipboard = { path = "../../../crates/eco-clipboard" }
+eco-net = { path = "../../../crates/eco-net" }
+eco-protocol = { path = "../../../crates/eco-protocol" }
+eco-sync = { path = "../../../crates/eco-sync" }
+eco-transfer = { path = "../../../crates/eco-transfer" }
+
+tauri = { version = "2.11", features = ["tray-icon", "image-png"] }
+tauri-plugin-dialog = "2.7"
+tauri-plugin-notification = "2.4"
+tauri-plugin-opener = "2.5"
+tauri-plugin-single-instance = "2.4"
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["sync", "macros", "time"] }
+log = "0.4"
+env_logger = "0.11"
+# Язык системы для настройки «Авто» (Linux/Windows/macOS).
+sys-locale = "0.3"

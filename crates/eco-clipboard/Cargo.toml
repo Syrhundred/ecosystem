@@ -1,0 +1,54 @@
+[package]
+name = "eco-clipboard"
+version = "0.1.0"
+description = "Cross-platform clipboard watcher/writer for the Ecosystem desktop core"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[features]
+default = ["system"]
+# Системный буфер обмена через arboard. Выключается для Android: arboard там
+# не собирается (X11/Wayland/Win32/AppKit), и буфером владеет Kotlin. Без этой
+# фичи остаётся платформонезависимая часть: `ClipboardContent`, `PngImage`,
+# `WriteOptions`, `ClipboardSink` — ровно то, что нужно `eco-sync` и `eco-mobile`.
+system = ["dep:arboard", "dep:xxhash-rust", "dep:windows-sys", "dep:objc2-app-kit"]
+
+[dependencies]
+# Кроссплатформенный доступ к буферу обмена.
+#  - `image-data` (default): чтение/запись изображений (RGBA).
+#  - `wayland-data-control`: нативный Wayland-бэкенд через wl-clipboard-rs
+#    (тот же протокол, что у утилит wl-copy/wl-paste). Без этого фичи на Wayland
+#    arboard работает только через XWayland.
+arboard = { version = "3.6", features = ["wayland-data-control"], optional = true }
+# PNG-кодек для формата передачи `image/png` (arboard отдаёт сырой RGBA).
+# Нужен и без системного буфера: PNG из сети разбирается на всех платформах.
+png = "0.18"
+# contentHash, MIME-типы и представления протокола.
+eco-protocol = { path = "../eco-protocol" }
+# xxh3 — дешёвый локальный отпечаток для детекции изменений (гигабайты/сек).
+# Только для watcher'а, поэтому вместе с ним и отключается.
+xxhash-rust = { version = "0.8", features = ["xxh3"], optional = true }
+thiserror = "2"
+log = "0.4"
+
+# Дешёвые "счётчики изменений" буфера, чтобы не читать содержимое на каждом тике.
+[target.'cfg(windows)'.dependencies]
+# Версия совпадает с диапазоном arboard (<0.61), чтобы не тянуть две копии.
+windows-sys = { version = "0.60", features = ["Win32_System_DataExchange"], optional = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSPasteboard"], optional = true }
+
+[dev-dependencies]
+env_logger = "0.11"
+
+# Тесты против настоящего буфера и пример-утилита существуют только вместе
+# с системным бэкендом.
+[[test]]
+name = "live"
+required-features = ["system"]
+
+[[example]]
+name = "clip"
+required-features = ["system"]

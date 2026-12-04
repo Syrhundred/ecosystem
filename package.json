@@ -1,0 +1,22 @@
+{
+  "name": "ecosystem",
+  "private": true,
+  "description": "Cross-platform clipboard & file sync (Universal Clipboard / AirDrop alternative)",
+  "packageManager": "pnpm@11.21.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "rust:test": "cargo test --workspace",
+    "rust:check": "cargo check --workspace --all-targets"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.3",
+    "typescript": "^7.0.2"
+  }
+}

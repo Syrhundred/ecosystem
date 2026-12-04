@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // TextEncoder/TextDecoder и crypto.getRandomValues есть и в WebView (Tauri),
+    // и в Hermes (RN 0.74+), но их типы живут в lib "DOM".
+    "lib": ["ES2022", "DOM"],
+    "noEmit": true
+  },
+  "include": ["src"]
+}

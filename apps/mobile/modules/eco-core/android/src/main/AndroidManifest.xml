@@ -1,0 +1,27 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <!--
+    Разрешения живут рядом с кодом, которому они нужны: манифест модуля
+    Gradle вливает в манифест приложения (так же поступает expo-camera).
+    Поэтому `npx expo prebuild --clean` их не теряет, а править
+    сгенерированный apps/mobile/android/ руками не нужно.
+  -->
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+  <!--
+    MulticastLock для mDNS: без него Wi-Fi-чип отбрасывает multicast.
+    Заодно это одно из разрешений, которое делает законным тип
+    foreground-сервиса `connectedDevice` (см. следующий этап).
+  -->
+  <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+  <uses-permission android:name="android.permission.WAKE_LOCK" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+
+  <!--
+    <service android:name=".EcoCoreService" .../> появится вместе с самим
+    сервисом: объявлять класс, которого ещё нет, нельзя — сборка упадёт.
+  -->
+</manifest>

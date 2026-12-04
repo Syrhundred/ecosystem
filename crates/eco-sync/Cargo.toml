@@ -1,0 +1,37 @@
+[package]
+name = "eco-sync"
+version = "0.1.0"
+description = "Clipboard sync service (eco-clipboard ⇄ eco-net) and the headless eco-node daemon"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "eco-node"
+path = "src/main.rs"
+required-features = ["system-clipboard"]
+
+[features]
+default = ["system-clipboard", "shortcuts"]
+# Системный буфер обмена (десктоп, eco-node). Без неё ClipboardSync умеет
+# только то, что ему дадут: приёмник записи передаёт приложение — так
+# работает Android, где буфером владеет Kotlin, а arboard не собирается.
+system-clipboard = ["eco-clipboard/system"]
+# HTTP-интерфейс для «Команд» iOS: нужен только десктопу и тянет axum+image.
+shortcuts = ["system-clipboard", "dep:axum", "dep:image", "dep:subtle", "dep:getrandom"]
+
+[dependencies]
+eco-clipboard = { path = "../eco-clipboard", default-features = false }
+eco-net = { path = "../eco-net" }
+eco-protocol = { path = "../eco-protocol" }
+eco-transfer = { path = "../eco-transfer" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "io-std", "io-util", "signal", "net", "time"] }
+# HTTP-интерфейс для «Команд» iOS (src/shortcuts.rs).
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "query"], optional = true }
+# JPEG из буфера iPhone → PNG для буфера компьютера.
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"], optional = true }
+subtle = { version = "2.6", optional = true }
+getrandom = { version = "0.3", optional = true }
+serde = { version = "1", features = ["derive"] }
+log = "0.4"
+env_logger = "0.11"

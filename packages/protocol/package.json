@@ -1,0 +1,22 @@
+{
+  "name": "@ecosystem/protocol",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Wire protocol types, codec and hashing shared by desktop (Tauri) and mobile (React Native)",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.4.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.1"
+  }
+}

@@ -1,0 +1,94 @@
+[
+  {
+    "input": "photo.jpg",
+    "output": "photo.jpg"
+  },
+  {
+    "input": "../../etc/passwd",
+    "output": "passwd"
+  },
+  {
+    "input": "C:\\Users\\x\\secret.txt",
+    "output": "secret.txt"
+  },
+  {
+    "input": "dir/",
+    "output": "file"
+  },
+  {
+    "input": "",
+    "output": "file"
+  },
+  {
+    "input": "..",
+    "output": "file"
+  },
+  {
+    "input": "...",
+    "output": "file"
+  },
+  {
+    "input": "a<b>c:d\"e|f?g*h.txt",
+    "output": "a_b_c_d_e_f_g_h.txt"
+  },
+  {
+    "input": "tab\there\u0000.txt",
+    "output": "tab_here_.txt"
+  },
+  {
+    "input": "  report.pdf  ",
+    "output": "report.pdf"
+  },
+  {
+    "input": "trailing dots...",
+    "output": "trailing dots"
+  },
+  {
+    "input": "file. ",
+    "output": "file"
+  },
+  {
+    "input": "CON",
+    "output": "_CON"
+  },
+  {
+    "input": "nul.txt",
+    "output": "_nul.txt"
+  },
+  {
+    "input": "com1.tar.gz",
+    "output": "_com1.tar.gz"
+  },
+  {
+    "input": "CONSOLE.txt",
+    "output": "CONSOLE.txt"
+  },
+  {
+    "input": ".bashrc",
+    "output": ".bashrc"
+  },
+  {
+    "input": "Отчёт за 2026.docx",
+    "output": "Отчёт за 2026.docx"
+  },
+  {
+    "input": "emoji😀.png",
+    "output": "emoji😀.png"
+  },
+  {
+    "input": "аааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааа.txt",
+    "output": "аааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааа.txt"
+  },
+  {
+    "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+    "input": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy.eeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "output": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy.eeeeeeeee"
+  },
+  {
+    "input": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀.png",
+    "output": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀.png"
+  }
+]

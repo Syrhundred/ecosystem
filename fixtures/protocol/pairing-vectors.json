@@ -1,0 +1,14 @@
+[
+  {
+    "handshakeHash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "code": "926142"
+  },
+  {
+    "handshakeHash": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+    "code": "467052"
+  },
+  {
+    "handshakeHash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "code": "541168"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM"],
+    // Типы Node — только ради test/ (интеграция с eco-node через node:child_process).
+    // src/ от Node не зависит: его же без этих типов компилирует tsc мобильного приложения.
+    "types": ["node"],
+    "noEmit": true
+  },
+  "include": ["src", "test"]
+}

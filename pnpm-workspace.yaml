@@ -1,0 +1,14 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# React Native (autolinking, Gradle, CocoaPods) ожидает «плоский» node_modules
+# и плохо переносит симлинки pnpm. hoisted-линкер снимает целый класс проблем
+# с Metro/нативными модулями ценой строгости изоляции зависимостей.
+nodeLinker: hoisted
+
+# Одна копия React на весь монорепо: версию диктует Expo SDK (apps/mobile),
+# десктоп использует ту же. Две копии дают «Invalid hook call» и пустое окно.
+overrides:
+  react: 19.2.3
+  react-dom: 19.2.3
